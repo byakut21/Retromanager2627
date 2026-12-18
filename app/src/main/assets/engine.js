@@ -182,7 +182,7 @@ function advance(m, r = Math.random, human = -1) {
   }
   if (!a[m.carrier] || a[m.carrier].hurt) m.carrier = pick(a);
   const p = a[m.carrier],
-    def = pick(b, 1, +o.form[0]),
+    def = pick(b, 1, (i ? 105 - m.x : m.x) > 70 ? +o.form[0] : 9),
     d = b[def];
   const min = Math.floor(m.tick / 6) + 1;
   m.tick++;
@@ -228,9 +228,9 @@ function advance(m, r = Math.random, human = -1) {
     4 * (m.red[j] - m.red[i]);
   if (r() < 0.021 + o.press * 0.006) {
     log("Faul • " + d.name);
-    if (r() < 0.23) {
+    if (r() < (m.yellow.has(d) ? 0.065 : 0.25)) {
       if (
-        (m.yellow.has(d) || r() < 0.045) &&
+        (m.yellow.has(d) || r() < 0.023) &&
         b.filter(Boolean).length > 7 &&
         def > 0
       ) {
@@ -256,7 +256,7 @@ function advance(m, r = Math.random, human = -1) {
       0.55,
       Math.max(
         0.025,
-        0.225 -
+        0.24 -
           distance * 0.0075 -
           Math.abs(angle) * 0.06 +
           (p.finish - b[0].q) * 0.004 +
