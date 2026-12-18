@@ -48,7 +48,7 @@ const button = (label, action, style = "") =>
   "</button>";
 const panel = (x) => "<section>" + x + "</section>";
 const row = (a, b) => "<p class=row>" + a + "<b>" + b + "</b></p>";
-const key = (i) => "retro1-" + i;
+const key = (i) => "retro2-" + i;
 function menu() {
   clearInterval(timer);
   let slots = [0, 1, 2].map((i) => JSON.parse(localStorage.getItem(key(i))));
@@ -238,6 +238,15 @@ function transact(i, j, type) {
     el("msg").textContent =
       "İşlem reddedildi. Bütçe, sözleşme veya mevki derinliği yetersiz.";
 }
+function saleButton(p, j) {
+  const bid = offer(g, p);
+  return bid
+    ? button(
+        "Sat → " + bid.buyer.n + " • " + money(bid.fee),
+        "sell(g," + j + ");draw(0)",
+      )
+    : "";
+}
 function players(team) {
   let first = eleven(team),
     mine = team === c;
@@ -254,6 +263,8 @@ function players(team) {
         "</strong>　" +
         p.fit +
         "%</summary>" +
+        row("Pas / Şut / Savunma", [p.pass, p.finish, p.defend].join(" / ")) +
+        (mine ? saleButton(p, j) : "") +
         row("Haftalık ücret", money(p.wage)) +
         row("Sözleşme", p.years + " yıl • " + p.goals + " gol") +
         (mine
@@ -322,6 +333,24 @@ function tactics() {
           c.attack,
           "c.attack=+this.value;draw()",
         ) +
+        "Tempo" +
+        select(
+          ["Yavaş", "Normal", "Hızlı"],
+          c.tempo,
+          "c.tempo=+this.value;draw()",
+        ) +
+        "Pas tercihi" +
+        select(
+          ["Kısa", "Karma", "Direkt"],
+          c.style,
+          "c.style=+this.value;draw()",
+        ) +
+        "Çalışma odağı" +
+        select(
+          ["Dengeli", "Pas", "Bitiricilik", "Savunma"],
+          c.focus,
+          "c.focus=+this.value;draw()",
+        ) +
         "Antrenman" +
         select(
           ["Dinlenme", "Normal", "Yoğun"],
@@ -385,6 +414,7 @@ function finance() {
   return panel(
     row("Kasa", money(c.cash)) +
       row("Haftalık maaş", money(c.squad.reduce((s, p) => s + p.wage, 0))) +
+      row("Maç başına yayın", money(c.broadcast)) +
       row("Son maç geliri", money(c.income || 0)) +
       row("Taraftar", c.fans) +
       button(
@@ -433,7 +463,7 @@ function replay() {
     let start, shot;
     teams.forEach((t, i) => {
       let index = 0;
-      [1, ...t.form].forEach((count, line) => {
+      [1, ...report.forms[i]].forEach((count, line) => {
         for (let k = 0; k < count; k++) {
           let x =
             [42, 208, 355, 510][line] +
@@ -441,8 +471,15 @@ function replay() {
           if (i) x = 700 - x;
           let y =
             (420 * (k + 1)) / (+count + 1) + Math.sin(f * 3 + index + e.m) * 14;
-          if (i === e.ball && index === e.shooter) shot = [x, y];
-          if (i === e.ball && index === 5) start = [x, y];
+          if (i === e.ball && index === e.shooter) {
+            const dx = e.distance * 6.38 * Math.cos(e.angle);
+            const progress = Math.min(1, f * 2);
+            x += ((i ? 15 + dx : 685 - dx) - x) * progress;
+            y += (210 + e.distance * 6.38 * Math.sin(e.angle) - y) * progress;
+            shot = [x, y];
+          }
+          if (i === e.ball && index === (e.shooter === 5 ? 6 : 5))
+            start = [x, y];
           circle(x, y, 12, i ? "#ffac60" : "#65ceff");
           ctx.fillStyle = "#091824";
           ctx.textAlign = "center";

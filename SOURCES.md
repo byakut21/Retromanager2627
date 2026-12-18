@@ -1,0 +1,144 @@
+# Wikipedia katkıda bulunanlar • CC BY-SA 4.0
+
+- https://en.wikipedia.org/wiki/2026–27_Premier_League
+- https://en.wikipedia.org/wiki/2026–27_Bundesliga
+- https://en.wikipedia.org/wiki/2026–27_La_Liga
+- https://en.wikipedia.org/wiki/2026–27_Serie_A
+- https://en.wikipedia.org/wiki/2026–27_Ligue_1
+- https://en.wikipedia.org/wiki/2026–27_Süper_Lig
+- https://tr.wikipedia.org/wiki/2026-27_1._Lig
+
+- [Arsenal](https://en.wikipedia.org/wiki/Arsenal_F.C.) • 23
+- [Aston Villa](https://en.wikipedia.org/wiki/Aston_Villa_F.C.) • 28
+- [Bournemouth](https://en.wikipedia.org/wiki/AFC_Bournemouth) • 28
+- [Brentford](https://en.wikipedia.org/wiki/Brentford_F.C.) • 29
+- [Brighton & Hove Albion](https://en.wikipedia.org/wiki/Brighton_%26_Hove_Albion_F.C.) • 30
+- [Chelsea](https://en.wikipedia.org/wiki/Chelsea_F.C.) • 30
+- [Coventry City](https://en.wikipedia.org/wiki/Coventry_City_F.C.) • 30
+- [Crystal Palace](https://en.wikipedia.org/wiki/Crystal_Palace_F.C.) • 28
+- [Everton](https://en.wikipedia.org/wiki/Everton_F.C.) • 21
+- [Fulham](https://en.wikipedia.org/wiki/Fulham_F.C.) • 26
+- [Hull City](https://en.wikipedia.org/wiki/Hull_City_A.F.C.) • 33
+- [Ipswich Town](https://en.wikipedia.org/wiki/Ipswich_Town_F.C.) • 28
+- [Leeds United](https://en.wikipedia.org/wiki/Leeds_United_F.C.) • 24
+- [Liverpool](https://en.wikipedia.org/wiki/Liverpool_F.C.) • 31
+- [Manchester City](https://en.wikipedia.org/wiki/Manchester_City_F.C.) • 26
+- [Manchester United](https://en.wikipedia.org/wiki/Manchester_United_F.C.) • 30
+- [Newcastle United](https://en.wikipedia.org/wiki/Newcastle_United_F.C.) • 26
+- [Nottingham Forest](https://en.wikipedia.org/wiki/Nottingham_Forest_F.C.) • 24
+- [Sunderland](https://en.wikipedia.org/wiki/Sunderland_A.F.C.) • 29
+- [Tottenham Hotspur](https://en.wikipedia.org/wiki/Tottenham_Hotspur_F.C.) • 30
+- [FC Augsburg](https://en.wikipedia.org/wiki/FC_Augsburg) • 28
+- [Union Berlin](https://en.wikipedia.org/wiki/1._FC_Union_Berlin) • 30
+- [Werder Bremen](https://en.wikipedia.org/wiki/SV_Werder_Bremen) • 33
+- [Borussia Dortmund](https://en.wikipedia.org/wiki/Borussia_Dortmund) • 30
+- [SV Elversberg](https://en.wikipedia.org/wiki/SV_Elversberg) • 27
+- [Eintracht Frankfurt](https://en.wikipedia.org/wiki/Eintracht_Frankfurt) • 27
+- [SC Freiburg](https://en.wikipedia.org/wiki/SC_Freiburg) • 27
+- [Hamburger SV](https://en.wikipedia.org/wiki/Hamburger_SV) • 29
+- [TSG Hoffenheim](https://en.wikipedia.org/wiki/TSG_1899_Hoffenheim) • 27
+- [1. FC Köln](https://en.wikipedia.org/wiki/1._FC_K%C3%B6ln) • 31
+- [RB Leipzig](https://en.wikipedia.org/wiki/RB_Leipzig) • 29
+- [Bayer Leverkusen](https://en.wikipedia.org/wiki/Bayer_04_Leverkusen) • 27
+- [Mainz 05](https://en.wikipedia.org/wiki/1._FSV_Mainz_05) • 26
+- [Borussia Mönchengladbach](https://en.wikipedia.org/wiki/Borussia_M%C3%B6nchengladbach) • 32
+- [Bayern Munich](https://en.wikipedia.org/wiki/FC_Bayern_Munich) • 24
+- [SC Paderborn](https://en.wikipedia.org/wiki/SC_Paderborn_07) • 32
+- [Schalke 04](https://en.wikipedia.org/wiki/FC_Schalke_04) • 27
+- [VfB Stuttgart](https://en.wikipedia.org/wiki/VfB_Stuttgart) • 30
+- [Alavés](https://en.wikipedia.org/wiki/Deportivo_Alav%C3%A9s) • 27
+- [Athletic Bilbao](https://en.wikipedia.org/wiki/Athletic_Bilbao) • 30
+- [Atlético Madrid](https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid) • 24
+- [Barcelona](https://en.wikipedia.org/wiki/FC_Barcelona) • 27
+- [Celta Vigo](https://en.wikipedia.org/wiki/RC_Celta_de_Vigo) • 25
+- [Deportivo A Coruña](https://en.wikipedia.org/wiki/Deportivo_de_A_Coru%C3%B1a) • 26
+- [Elche](https://en.wikipedia.org/wiki/Elche_CF) • 28
+- [Espanyol](https://en.wikipedia.org/wiki/RCD_Espanyol) • 25
+- [Getafe](https://en.wikipedia.org/wiki/Getafe_CF) • 24
+- [Levante](https://en.wikipedia.org/wiki/Levante_UD) • 25
+- [Málaga](https://en.wikipedia.org/wiki/M%C3%A1laga_CF) • 28
+- [Osasuna](https://en.wikipedia.org/wiki/CA_Osasuna) • 24
+- [Racing Santander](https://en.wikipedia.org/wiki/Racing_de_Santander) • 24
+- [Rayo Vallecano](https://en.wikipedia.org/wiki/Rayo_Vallecano) • 26
+- [Real Betis](https://en.wikipedia.org/wiki/Real_Betis) • 25
+- [Real Madrid](https://en.wikipedia.org/wiki/Real_Madrid_CF) • 26
+- [Real Sociedad](https://en.wikipedia.org/wiki/Real_Sociedad) • 24
+- [Sevilla](https://en.wikipedia.org/wiki/Sevilla_FC) • 48
+- [Valencia](https://en.wikipedia.org/wiki/Valencia_CF) • 26
+- [Villarreal](https://en.wikipedia.org/wiki/Villarreal_CF) • 24
+- [Atalanta](https://en.wikipedia.org/wiki/Atalanta_BC) • 25
+- [Bologna](https://en.wikipedia.org/wiki/Bologna_FC_1909) • 28
+- [Cagliari](https://en.wikipedia.org/wiki/Cagliari_Calcio) • 31
+- [Como](https://en.wikipedia.org/wiki/Como_1907) • 27
+- [Fiorentina](https://en.wikipedia.org/wiki/ACF_Fiorentina) • 23
+- [Frosinone](https://en.wikipedia.org/wiki/Frosinone_Calcio) • 30
+- [Genoa](https://en.wikipedia.org/wiki/Genoa_CFC) • 28
+- [Inter Milan](https://en.wikipedia.org/wiki/Inter_Milan) • 24
+- [Juventus](https://en.wikipedia.org/wiki/Juventus_FC) • 29
+- [Lazio](https://en.wikipedia.org/wiki/SS_Lazio) • 31
+- [Lecce](https://en.wikipedia.org/wiki/US_Lecce) • 32
+- [AC Milan](https://en.wikipedia.org/wiki/AC_Milan) • 27
+- [Monza](https://en.wikipedia.org/wiki/AC_Monza) • 31
+- [Napoli](https://en.wikipedia.org/wiki/SSC_Napoli) • 27
+- [Parma](https://en.wikipedia.org/wiki/Parma_Calcio_1913) • 28
+- [Roma](https://en.wikipedia.org/wiki/AS_Roma) • 25
+- [Sassuolo](https://en.wikipedia.org/wiki/US_Sassuolo_Calcio) • 33
+- [Torino](https://en.wikipedia.org/wiki/Torino_FC) • 29
+- [Udinese](https://en.wikipedia.org/wiki/Udinese_Calcio) • 28
+- [Venezia](https://en.wikipedia.org/wiki/Venezia_FC) • 35
+- [Angers](https://en.wikipedia.org/wiki/Angers_SCO) • 24
+- [Auxerre](https://en.wikipedia.org/wiki/AJ_Auxerre) • 30
+- [Brest](https://en.wikipedia.org/wiki/Stade_Brestois_29) • 24
+- [Le Havre](https://en.wikipedia.org/wiki/Le_Havre_AC) • 27
+- [Le Mans](https://en.wikipedia.org/wiki/Le_Mans_FC) • 29
+- [Lens](https://en.wikipedia.org/wiki/RC_Lens) • 29
+- [Lille](https://en.wikipedia.org/wiki/Lille_OSC) • 25
+- [Lorient](https://en.wikipedia.org/wiki/FC_Lorient) • 27
+- [Lyon](https://en.wikipedia.org/wiki/Olympique_Lyonnais) • 26
+- [Marseille](https://en.wikipedia.org/wiki/Olympique_de_Marseille) • 24
+- [Monaco](https://en.wikipedia.org/wiki/AS_Monaco_FC) • 30
+- [Nice](https://en.wikipedia.org/wiki/OGC_Nice) • 29
+- [Paris FC](https://en.wikipedia.org/wiki/Paris_FC) • 25
+- [Paris Saint-Germain](https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC) • 24
+- [Rennes](https://en.wikipedia.org/wiki/Stade_Rennais_FC) • 26
+- [Strasbourg](https://en.wikipedia.org/wiki/RC_Strasbourg_Alsace) • 30
+- [Toulouse](https://en.wikipedia.org/wiki/Toulouse_FC) • 24
+- [Troyes](https://en.wikipedia.org/wiki/ES_Troyes_AC) • 28
+- [Alanyaspor](https://en.wikipedia.org/wiki/Alanyaspor) • 27
+- [Amed](https://en.wikipedia.org/wiki/Amed_S.F.K.) • 27
+- [Başakşehir](https://en.wikipedia.org/wiki/%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_F.K.) • 30
+- [Beşiktaş](https://en.wikipedia.org/wiki/Be%C5%9Fikta%C5%9F_J.K.) • 31
+- [Çorum](https://en.wikipedia.org/wiki/%C3%87orum_F.K.) • 29
+- [Erzurumspor](https://en.wikipedia.org/wiki/Erzurumspor_F.K.) • 27
+- [Eyüpspor](https://en.wikipedia.org/wiki/Ey%C3%BCpspor) • 28
+- [Fenerbahçe](https://en.wikipedia.org/wiki/Fenerbah%C3%A7e_S.K._%28football%29) • 27
+- [Galatasaray](https://en.wikipedia.org/wiki/Galatasaray_S.K._%28football%29) • 32
+- [Gaziantep](https://en.wikipedia.org/wiki/Gaziantep_F.K.) • 29
+- [Gençlerbirliği](https://en.wikipedia.org/wiki/Gen%C3%A7lerbirli%C4%9Fi_S.K.) • 29
+- [Göztepe](https://en.wikipedia.org/wiki/G%C3%B6ztepe_S.K.) • 26
+- [Kasımpaşa](https://en.wikipedia.org/wiki/Kas%C4%B1mpa%C5%9Fa_S.K.) • 32
+- [Kocaelispor](https://en.wikipedia.org/wiki/Kocaelispor) • 29
+- [Konyaspor](https://en.wikipedia.org/wiki/Konyaspor) • 28
+- [Rizespor](https://en.wikipedia.org/wiki/%C3%87aykur_Rizespor) • 29
+- [Samsunspor](https://en.wikipedia.org/wiki/Samsunspor) • 27
+- [Trabzonspor](https://en.wikipedia.org/wiki/Trabzonspor) • 30
+- [Ankara Keçiörengücü](https://en.wikipedia.org/wiki/Ankara_Ke%C3%A7i%C3%B6reng%C3%BCc%C3%BC_SK) • 26
+- [Antalyaspor](https://en.wikipedia.org/wiki/Antalyaspor) • 34
+- [Bandırmaspor](https://en.wikipedia.org/wiki/Band%C4%B1rmaspor) • 29
+- [Batman Petrolspor](https://en.wikipedia.org/wiki/Batman_Petrolspor) • 27
+- [Bodrum FK](https://en.wikipedia.org/wiki/Bodrum_F.K.) • 30
+- [Boluspor](https://en.wikipedia.org/wiki/Boluspor) • 33
+- [Bursaspor](https://en.wikipedia.org/wiki/Bursaspor) • 25
+- [Esenler Erokspor](https://en.wikipedia.org/wiki/Esenler_Erokspor) • 26
+- [Fatih Karagümrük](https://en.wikipedia.org/wiki/Fatih_Karag%C3%BCmr%C3%BCk_S.K.) • 26
+- [Iğdır FK](https://en.wikipedia.org/wiki/I%C4%9Fd%C4%B1r_F.K.) • 31
+- [İstanbulspor](https://en.wikipedia.org/wiki/%C4%B0stanbulspor) • 40
+- [Kayserispor](https://en.wikipedia.org/wiki/Kayserispor) • 33
+- [Manisa FK](https://en.wikipedia.org/wiki/Manisa_F.K.) • 25
+- [Mardin 1969](https://en.wikipedia.org/wiki/Mardin_1969_Spor) • 26
+- [Muğlaspor](https://en.wikipedia.org/wiki/Mu%C4%9Flaspor) • 27
+- [Pendikspor](https://en.wikipedia.org/wiki/Pendikspor) • 31
+- [Sarıyer](https://en.wikipedia.org/wiki/Sar%C4%B1yer_S.K.) • 29
+- [Sivasspor](https://en.wikipedia.org/wiki/Sivasspor) • 32
+- [Ümraniyespor](https://en.wikipedia.org/wiki/%C3%9Cmraniyespor) • 33
+- [Vanspor FK](https://en.wikipedia.org/wiki/Vanspor_F.K.) • 33

@@ -16,6 +16,7 @@ for(const weeks of g.schedule){
  assert.equal(new Set(weeks.flat().map(p=>p.join('-'))).size,n*(n-1))
  for(const w of weeks)assert.equal(new Set(w.flat()).size,n)
 }
+let extra=start(0,"Bid"),idx=extra.clubs[0].squad.findIndex(p=>offer(extra,p));assert(idx>=0);assert(sell(extra,idx));assert.equal(extra.clubs.flatMap(c=>c.squad).length,3771)
 let a=g.clubs[1],player=a.squad.find(p=>a.squad.filter(x=>x.pos===p.pos).length>5)
 assert(deal(g,1,a.squad.indexOf(player),'loan'))
 assert(deal(g,0,0,'renew'))

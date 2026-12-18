@@ -34,6 +34,10 @@ function start(id, name) {
       press: 1,
       attack: 1,
       train: 1,
+      tempo: 1,
+      style: 1,
+      focus: 0,
+      broadcast: [1550, 1120, 1100, 1040, 870, 560, 260][l],
       squad: players.map(([name, pos], j) => {
         let q = Math.round(base + ((j * 7 + i) % 13) - 6);
         return {
@@ -41,6 +45,9 @@ function start(id, name) {
           pos,
           q,
           fit: 100,
+          finish: Math.round(base + ((j * 3 + i) % 15) - 7),
+          pass: Math.round(base + ((j * 11 + i) % 17) - 8),
+          defend: Math.round(base + ((j * 5 + i) % 13) - 6),
           wage: Math.round((q - 40) ** 2 / 24),
           years: 2 + (j % 3),
           goals: 0,
@@ -106,28 +113,52 @@ function match(a, b, r = Math.random) {
       sides[i].press * 1.4 +
       (i ? 0 : 3),
   );
+  const mid = teams.map(
+    (t) => t.slice(4, 9).reduce((s, p) => s + p.pass, 0) / 5,
+  );
+  const block = teams.map(
+    (t) => t.slice(1, 5).reduce((s, p) => s + p.defend, 0) / 4,
+  );
   let ball = 0;
   for (let m = 1; m <= 90; m++) {
     let c = sides[ball],
       o = sides[1 - ball];
     let edge = power[ball] - power[1 - ball];
-    if (r() > 0.55 + edge * 0.007 - o.press * 0.04) {
+    if (
+      r() >
+      0.55 +
+        (mid[ball] - block[1 - ball]) * 0.004 -
+        (c.tempo - 1) * 0.04 -
+        (c.style - 1) * 0.05 +
+        edge * 0.007 -
+        o.press * 0.04
+    ) {
       ball = 1 - ball;
       continue;
     }
     if (
       r() >
-      0.32 + 0.055 * c.attack + 0.035 * o.attack + 0.03 * (+c.form[2] - 2)
+      0.32 +
+        0.07 * (c.tempo - 1) +
+        0.08 * (c.style - 1) +
+        0.055 * c.attack +
+        0.035 * o.attack +
+        0.03 * (+c.form[2] - 2)
     )
       continue;
     let shooter = 10 - Math.floor(r() ** 2 * 7);
     let p = teams[ball][shooter];
+    let distance = 8 + r() * 17 + (p.pos === "FW" ? 0 : 5);
+    let angle = (r() - 0.5) * 1.8;
     let xg = Math.min(
       0.42,
       Math.max(
         0.04,
-        0.145 +
-          (p.q - teams[1 - ball][0].q) * 0.004 +
+        0.159 +
+          (17 - distance) * 0.009 -
+          Math.abs(angle) * 0.04 -
+          0.015 * (c.style - 1) +
+          (p.finish - teams[1 - ball][0].q) * 0.004 +
           edge * 0.003 -
           0.018 * (+o.form[0] - 4),
       ),
@@ -137,7 +168,7 @@ function match(a, b, r = Math.random) {
       score[ball]++;
       p.goals++;
     }
-    events.push({ m, ball, shooter, name: p.name, goal, xg });
+    events.push({ distance, angle, m, ball, shooter, name: p.name, goal, xg });
     ball = 1 - ball;
   }
   sides.forEach((c, i) => {
@@ -146,7 +177,7 @@ function match(a, b, r = Math.random) {
     c.gf += x;
     c.ga += y;
     c[x > y ? "w" : x < y ? "b" : "d"]++;
-    c.income = 350 + (i ? 0 : Math.round(c.fans * 0.025)) + x * 30;
+    c.income = c.broadcast + (i ? 0 : Math.round(c.fans * 0.025)) + x * 30;
     c.cost = c.squad.reduce((s, p) => s + p.wage, 0);
     c.cash += c.income - c.cost;
     for (let p of c.squad) {
@@ -157,10 +188,18 @@ function match(a, b, r = Math.random) {
           p.fit +
             22 -
             6 * c.train -
-            (teams[i].includes(p) ? 11 + c.press * 6 : 0),
+            (teams[i].includes(p) ? 11 + (c.tempo - 1) * 3 + c.press * 6 : 0),
         ),
       );
-      if (r() < c.train * 0.025 && p.q < 95) p.q++;
+      if (r() < c.train * 0.055) {
+        let skill = ["pass", "finish", "defend"][
+          c.focus ? c.focus - 1 : Math.floor(r() * 3)
+        ];
+        if (p[skill] < 98) {
+          p[skill]++;
+          if (p.q < 95 && r() < 0.45) p.q++;
+        }
+      }
     }
   });
   return { score, events };
@@ -215,7 +254,7 @@ function next(g) {
         result = match(a, b);
       pair.push(...result.score);
       if (a.i === g.id || b.i === g.id) {
-        report = { a: a.i, b: b.i, ...result };
+        report = { forms: [a.form, b.form], a: a.i, b: b.i, ...result };
         g.news.unshift(
           g.year +
             " / " +
@@ -241,6 +280,7 @@ function deal(g, from, index, type) {
     me = g.clubs[g.id],
     loan = type === "loan",
     renew = type === "renew";
+  if (!p) return false;
   let fee = renew ? p.wage * 6 : Math.round(price(p) * (loan ? 0.16 : 1));
   if (
     !p ||
@@ -279,5 +319,39 @@ function deal(g, from, index, type) {
       fee +
       " bin €",
   );
+  return true;
+}
+
+function offer(g, p) {
+  const c = g.clubs[g.id];
+  if (
+    p.owner != null ||
+    c.squad.length <= 16 ||
+    c.squad.filter((x) => x.pos === p.pos && x.owner == null).length <=
+      [2, 5, 5, 3][roles.indexOf(p.pos)]
+  )
+    return;
+  const fee = Math.floor(price(p) * 0.85);
+  const buyer = g.clubs.find(
+    (t) =>
+      t !== c &&
+      t.cash > fee * 1.2 &&
+      t.squad.length < 34 &&
+      t.squad.some((x) => x.pos === p.pos && x.q < p.q),
+  );
+  if (buyer) return { buyer, fee };
+}
+function sell(g, j) {
+  const c = g.clubs[g.id],
+    p = c.squad[j],
+    bid = offer(g, p);
+  if (!bid) return false;
+  const { buyer, fee } = bid;
+  c.cash += fee;
+  buyer.cash -= fee;
+  c.squad.splice(j, 1);
+  delete p.pick;
+  buyer.squad.push(p);
+  g.news.unshift(p.name + " → " + buyer.n + " • " + fee + " bin €");
   return true;
 }
