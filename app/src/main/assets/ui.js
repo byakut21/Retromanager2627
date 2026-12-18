@@ -8,6 +8,8 @@ const root = document.querySelector("main"),
     "Fikstür",
     "Maliye",
     "Menü",
+    "Avrupa",
+    "Altyapı",
   ];
 let g,
   c,
@@ -80,11 +82,11 @@ function menu() {
               : "<p><small>" + (i + 1) + " • Boş kayıt</small></p>",
           )
           .join("") +
-        "<small>Her işlem cihazda otomatik kaydedilir.</small>",
+        "<small>Maç bitince ve menülerde işlem yapınca otomatik kaydedilir.</small>",
     ) +
     "</div>" +
     panel(
-      "<details><summary>Veriler ve lisans</summary>2026/27 sezon ve kulüp sayfalarından derlenen isimler ve mevkiler • Wikipedia katkıda bulunanlar, CC BY-SA 4.0 • creativecommons.org/licenses/by-sa/4.0/ • Kadrolar değişebilir. Güçler, fikstür, mali bilgiler ve sözleşmeler simülasyondur." +
+      "<details><summary>Veriler ve lisans</summary>2026/27 sezon ve kulüp sayfalarından derlenen isimler ve mevkiler • Wikipedia katkıda bulunanlar, CC BY-SA 4.0 • creativecommons.org/licenses/by-sa/4.0/ • Kadrolar değişebilir. Yaşlar, güçler, fikstür, mali bilgiler ve sözleşmeler simülasyondur." +
         data.map((d) => "<p>en.wikipedia.org/wiki/" + d[2] + "</p>").join("") +
         "</details>",
     );
@@ -120,6 +122,11 @@ function resume(i) {
   enter();
 }
 function enter() {
+  if (!g.cups) {
+    seedCups(g);
+    for (let t of g.clubs)
+      t.squad.forEach((p, j) => (p.age = 17 + ((j * 11 + t.i) % 18)));
+  }
   report = null;
   target = g.id ? 0 : 1;
   league = g.clubs[g.id].l;
@@ -152,7 +159,18 @@ function draw(i = page) {
     "</nav><div id=msg>" +
     warning +
     "</div>" +
-    [home, roster, tactics, market, standings, fixtures, finance][page]();
+    [
+      home,
+      roster,
+      tactics,
+      market,
+      standings,
+      fixtures,
+      finance,
+      null,
+      europe,
+      youth,
+    ][page]();
   if (page === 0 && report) replay();
 }
 function fixture(pair) {
@@ -185,8 +203,9 @@ function home() {
         "<h3>" +
         (end ? "Sezon sona erdi" : fixture(p)) +
         "</h3>" +
+        (p ? button("Canlı 2D maç", "watch()", "live") : "") +
         button(
-          end ? "Yeni sezona geç" : p ? "Maçı oyna →" : "Haftayı ilerlet",
+          end ? "Yeni sezona geç" : p ? "Hızlı sonuç →" : "Haftayı ilerlet",
           "report=next(g);draw()",
           "go",
         ),
@@ -201,6 +220,9 @@ function home() {
             g.clubs[report.b].n +
             "</h3><canvas width=700 height=420 id=pitch></canvas><div id=play></div>" +
             button("Tekrar izle", "replay()") +
+            "<details><summary>Maç günlüğü</summary>" +
+            report.log.join("<br>") +
+            "</details>" +
             report.events
               .filter((e) => e.goal)
               .map((e) =>
@@ -263,6 +285,10 @@ function players(team) {
         "</strong>　" +
         p.fit +
         "%</summary>" +
+        row("Simülasyon yaşı", p.age) +
+        (p.hurt ? " Sakat • " + p.hurt + " maç" : "") +
+        (p.ban ? " Cezalı • " + p.ban + " maç" : "") +
+        (p.academy ? " Gelişim takımında" : "") +
         row("Pas / Şut / Savunma", [p.pass, p.finish, p.defend].join(" / ")) +
         (mine ? saleButton(p, j) : "") +
         row("Haftalık ücret", money(p.wage)) +
@@ -277,16 +303,16 @@ function players(team) {
           ? " Kiralık • " + g.clubs[p.owner].n
           : mine
             ? button(
-                "+1 yıl • " + money(p.wage * 6),
-                "transact(" + team.i + "," + j + ",'renew')",
+                "Uzat • " + money(p.wage * 6),
+                "negotiate(" + team.i + "," + j + ",'renew')",
               )
             : button(
                 "Al • " + money(price(p)),
-                "transact(" + team.i + "," + j + ",'buy')",
+                "negotiate(" + team.i + "," + j + ",'buy')",
               ) +
               button(
                 "Kirala • " + money(Math.round(price(p) * 0.16)),
-                "transact(" + team.i + "," + j + ",'loan')",
+                "negotiate(" + team.i + "," + j + ",'loan')",
               )) +
         "</details>",
     )
@@ -294,20 +320,23 @@ function players(team) {
 }
 function roster() {
   return panel(
-    "<h3>Maç kadrosu</h3><small>Mevki • Güç • Kondisyon. Sistem uygun oyunculardan en güçlü on biri seçer. Alternatif yoksa yedek oynar. Uzatma ücreti %10 artırır. Biten kontratlar iki yıl yenilenir.</small>" +
+    "<h3>Maç kadrosu</h3><small>Mevki • Güç • Kondisyon. Sistem uygun oyunculardan en güçlü on biri seçer. Alternatif yoksa yedek oynar. Uzatma için en az %10 zam gerekir. Biten kontratlar iki yıl yenilenir.</small>" +
       players(c),
   );
 }
 function market() {
-  return panel(
-    row("Bakiye", money(c.cash)) +
-      select(
-        g.clubs.map((t) => leagues[t.l] + " • " + t.n),
-        target,
-        "target=+this.value;draw()",
-      ) +
-      "<small>Satın alma • 3 yıl, %10 ücret artışı. Kiralama • sezon sonuna kadar.</small>" +
-      (target === c.i ? "" : players(g.clubs[target])),
+  return (
+    searchPanel() +
+    panel(
+      row("Bakiye", money(c.cash)) +
+        select(
+          g.clubs.map((t) => leagues[t.l] + " • " + t.n),
+          target,
+          "target=+this.value;draw()",
+        ) +
+        "<small>Satın alma • 3 yıl, %10 ücret artışı. Kiralama • sezon sonuna kadar.</small>" +
+        (target === c.i ? "" : players(g.clubs[target])),
+    )
   );
 }
 const formationOptions = ["433", "442", "352", "541", "451"];
@@ -369,26 +398,29 @@ function tactics() {
   );
 }
 function standings() {
-  return panel(
-    select(leagues, league, "league=+this.value;draw()") +
-      "<table><tr><th>Kulüp<th>O<th>G<th>B<th>M<th>AV<th>P</tr>" +
-      table(g, league)
-        .map(
-          (t, i) =>
-            '<tr class="' +
-            (c === t ? "on" : "") +
-            '"><td>' +
-            (i + 1) +
-            " " +
-            t.n +
-            "<td>" +
-            [t.w + t.d + t.b, t.w, t.d, t.b, t.gf - t.ga, points(t)].join(
-              "<td>",
-            ) +
-            "</tr>",
-        )
-        .join("") +
-      "</table>",
+  return (
+    leaders() +
+    panel(
+      select(leagues, league, "league=+this.value;draw()") +
+        "<table><tr><th>Kulüp<th>O<th>G<th>B<th>M<th>AV<th>P</tr>" +
+        table(g, league)
+          .map(
+            (t, i) =>
+              '<tr class="' +
+              (c === t ? "on" : "") +
+              '"><td>' +
+              (i + 1) +
+              " " +
+              t.n +
+              "<td>" +
+              [t.w + t.d + t.b, t.w, t.d, t.b, t.gf - t.ga, points(t)].join(
+                "<td>",
+              ) +
+              "</tr>",
+          )
+          .join("") +
+        "</table>",
+    )
   );
 }
 function fixtures() {

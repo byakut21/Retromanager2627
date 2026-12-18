@@ -23,6 +23,8 @@ const { chromium } = require("playwright"),
         "Lig",
         "Fikstür",
         "Maliye",
+        "Avrupa",
+        "Altyapı",
         "Merkez",
       ]) {
         await click(tab);
@@ -31,6 +33,14 @@ const { chromium } = require("playwright"),
           tab,
         );
       }
+      await click("Pazar");
+      await p.fill("#search", "Haaland");
+      await p.locator("#results summary").first().click();
+      await click("Teklif ver");
+      await p.fill("#bid", "0");
+      await click("Teklifi sun");
+      assert((await p.locator("#msg").innerText()).includes("Karşı teklif"));
+      await click("Vazgeç");
       await click("Taktik");
       await p.locator("select").first().selectOption("2");
       assert.equal(await p.evaluate(() => c.form), "352");
@@ -39,7 +49,12 @@ const { chromium } = require("playwright"),
       await click("Tanıtım • 1.000 bin €");
       assert.equal(await p.evaluate(() => c.cash), balance - 1000);
       await click("Merkez");
-      await click("Maçı oyna →");
+      await click("Canlı 2D maç");
+      await click("Durdur");
+      await click("Değişiklik yap • 0/5");
+      assert.equal(await p.evaluate(() => live.subs[human]), 1);
+      await click("Devam");
+      await click("Sonuca git");
       await p.waitForTimeout(170);
       assert(await p.locator("#play").innerText());
       await p.reload();

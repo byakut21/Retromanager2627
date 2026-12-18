@@ -140,10 +140,24 @@
     #msg {
       color: #ffc778;
     }
-  </style>
+  
+    .hero{position:relative;overflow:hidden;isolation:isolate}
+    .hero::before{content:"";position:absolute;z-index:-1;right:-6%;top:12%;width:48%;height:110%;border:2px solid #9bffcf66;transform:rotate(-19deg) skew(12deg);background:radial-gradient(circle at center,transparent 19%,#9bffcf66 19.3% 20%,transparent 20.3%),linear-gradient(transparent 49.5%,#9bffcf66 49.6% 50.4%,transparent 50.5%),repeating-linear-gradient(#0317 0 10%,#0633 10% 20%);opacity:.65}
+    .hero small{color:#c1e6de}
+    .live{width:100%;background:#244e72;color:white;margin:8px 0}
+    .on{box-shadow:inset 0 -2px #69efb7}
+    input[type=checkbox]{width:20px;vertical-align:middle;margin:0}
+    details[open]{padding:6px;background:#142c3f}
+    #field{max-height:54vh;object-fit:contain}
+    #stats{display:block;margin:10px 0}
+    .row{flex-wrap:wrap}
+    .row button{font-size:14px}
+    #event{min-height:24px}
+    </style>
   <header>RM <strong>26 / 27</strong><small>FUTBOL MENAJERİ</small></header>
   <main></main>
   <script src="data.js"></script>
   <script src="engine.js"></script>
+  <script src="match.js"></script>
   <script src="ui.js"></script>
 </html>

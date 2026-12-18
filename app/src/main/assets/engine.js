@@ -44,6 +44,7 @@ function start(id, name) {
           name,
           pos,
           q,
+          age: 17 + ((j * 11 + i) % 18),
           fit: 100,
           finish: Math.round(base + ((j * 3 + i) % 15) - 7),
           pass: Math.round(base + ((j * 11 + i) % 17) - 8),
@@ -70,6 +71,7 @@ function start(id, name) {
       Math.round(payroll * 1.1 - c.broadcast - c.fans * 0.0125),
     );
   }
+  seedCups(g);
   reset(g);
   return g;
 }
@@ -95,7 +97,13 @@ function table(g, l) {
     );
 }
 function eleven(c) {
-  let pool = c.squad.slice().sort((a, b) => b.q * b.fit - a.q * a.fit);
+  let pool = c.squad
+    .filter((p) => !p.hurt && !p.ban && !p.academy)
+    .sort((a, b) => b.q * b.fit - a.q * a.fit);
+  if (pool.length < 11)
+    pool.push(
+      ...c.squad.filter((p) => !pool.includes(p)).slice(0, 11 - pool.length),
+    );
   let team = [];
   for (let [i, count] of [...("1" + c.form)].entries()) {
     for (let j = 0; j < count; j++) {
@@ -109,78 +117,217 @@ function eleven(c) {
   }
   return team;
 }
-function match(a, b, r = Math.random) {
-  let sides = [a, b],
-    teams = sides.map(eleven),
-    score = [0, 0],
-    events = [];
-  let power = teams.map(
-    (t, i) =>
-      t.reduce((v, p) => v + p.q * (0.55 + 0.0045 * p.fit), 0) / 11 +
-      sides[i].press * 1.4 +
-      (i ? 0 : 3),
+function kickoff(a, b) {
+  const sides = [a, b],
+    teams = sides.map(eleven);
+  return {
+    sides,
+    teams,
+    used: teams.map((t) => new Set(t)),
+    minutes: new Map(),
+    subs: [0, 0],
+    score: [0, 0],
+    shots: [0, 0],
+    possession: [0, 0],
+    red: [0, 0],
+    yellow: new Set(),
+    events: [],
+    log: [],
+    tick: 0,
+    side: 0,
+    carrier: 6,
+    x: 52,
+    y: 34,
+    action: "Başlama vuruşu",
+  };
+}
+function bench(m, i) {
+  return m.sides[i].squad.filter(
+    (p) => !p.academy && !m.used[i].has(p) && !p.hurt && !p.ban,
   );
-  const mid = teams.map(
-    (t) => t.slice(4, 9).reduce((s, p) => s + p.pass, 0) / 5,
-  );
-  const block = teams.map(
-    (t) => t.slice(1, 5).reduce((s, p) => s + p.defend, 0) / 4,
-  );
-  let ball = 0;
-  for (let m = 1; m <= 90; m++) {
-    let c = sides[ball],
-      o = sides[1 - ball];
-    let edge = power[ball] - power[1 - ball];
-    if (
-      r() >
-      0.55 +
-        (mid[ball] - block[1 - ball]) * 0.004 -
-        (c.tempo - 1) * 0.04 -
-        (c.style - 1) * 0.05 +
-        edge * 0.007 -
-        o.press * 0.04
-    ) {
-      ball = 1 - ball;
-      continue;
+}
+function change(m, i, k, p) {
+  const old = m.teams[i][k];
+  if (!old || m.subs[i] >= 5 || !bench(m, i).includes(p) || m.tick >= 540)
+    return false;
+  m.teams[i][k] = p;
+  m.used[i].add(p);
+  m.subs[i]++;
+  m.log.unshift(Math.ceil(m.tick / 6) + "′ " + old.name + " → " + p.name);
+  return true;
+}
+function advance(m, r = Math.random, human = -1) {
+  if (m.tick >= 540) return;
+  let i = m.side,
+    j = 1 - i,
+    c = m.sides[i],
+    o = m.sides[j],
+    a = m.teams[i],
+    b = m.teams[j];
+  const pick = (t, lo = 1, hi = 10) => {
+    for (let n = 0; n < 15; n++) {
+      let k = lo + Math.floor(r() * (hi - lo + 1));
+      if (t[k] && !t[k].hurt) return k;
     }
-    if (
-      r() >
-      0.32 +
-        0.07 * (c.tempo - 1) +
-        0.08 * (c.style - 1) +
-        0.055 * c.attack +
-        0.035 * o.attack +
-        0.03 * (+c.form[2] - 2)
-    )
-      continue;
-    let shooter = 10 - Math.floor(r() ** 2 * 7);
-    let p = teams[ball][shooter];
-    let distance = 8 + r() * 17 + (p.pos === "FW" ? 0 : 5);
-    let angle = (r() - 0.5) * 1.8;
-    let xg = Math.min(
-      0.42,
+    return Math.max(
+      0,
+      t.findIndex((p) => p && !p.hurt),
+    );
+  };
+  if (m.restart != null) {
+    m.x = m.restart;
+    m.y = 34;
+    delete m.restart;
+    m.action = "Oyun başladı";
+  }
+  if (!a[m.carrier] || a[m.carrier].hurt) m.carrier = pick(a);
+  const p = a[m.carrier],
+    def = pick(b, 1, +o.form[0]),
+    d = b[def];
+  const min = Math.floor(m.tick / 6) + 1;
+  m.tick++;
+  m.possession[i]++;
+  if (m.tick % 6 === 0) {
+    for (let h = 0; h < 2; h++) {
+      const team = m.teams[h];
+      for (const q of team)
+        if (q && !q.hurt) m.minutes.set(q, (m.minutes.get(q) || 0) + 1);
+      if (h !== human) {
+        let k = team.findIndex((q) => q && q.hurt);
+        if (k < 0 && [60, 70, 80].includes(min))
+          k = team.reduce(
+            (worst, q, l) =>
+              q && l && (!team[worst] || q.fit < team[worst].fit) ? l : worst,
+            1,
+          );
+        if (k >= 0 && team[k])
+          change(
+            m,
+            h,
+            k,
+            bench(m, h).find((x) => x.pos === team[k].pos) || bench(m, h)[0],
+          );
+      }
+    }
+  }
+  const log = (msg) => {
+    m.action = msg;
+    m.log.unshift(min + "′ " + msg);
+  };
+  const turn = (k) => {
+    m.side = j;
+    m.carrier = k;
+  };
+  const x = i ? 105 - m.x : m.x;
+  const edge =
+    p.pass -
+    d.defend +
+    (i ? -2 : 2) +
+    (p.fit - 90) * 0.3 -
+    (m.minutes.get(p) || 0) * 0.06 +
+    4 * (m.red[j] - m.red[i]);
+  if (r() < 0.021 + o.press * 0.006) {
+    log("Faul • " + d.name);
+    if (r() < 0.23) {
+      if (
+        (m.yellow.has(d) || r() < 0.045) &&
+        b.filter(Boolean).length > 7 &&
+        def > 0
+      ) {
+        m.red[j]++;
+        b[def] = null;
+        d.ban = 2;
+        log("Kırmızı kart • " + d.name);
+      } else {
+        m.yellow.add(d);
+        log("Sarı kart • " + d.name);
+      }
+    }
+    if (r() < 0.025 && a.filter((q) => q && !q.hurt).length > 7) {
+      p.hurt = 2 + Math.floor(r() * 5);
+      log("Sakatlık • " + p.name);
+    }
+    return;
+  }
+  if (x >= 77 && r() < 0.37 + 0.055 * c.attack + 0.035 * (+c.form[2] - 2)) {
+    const distance = Math.hypot(105 - x, 34 - m.y),
+      angle = Math.atan2(m.y - 34, 105 - x);
+    const xg = Math.min(
+      0.55,
       Math.max(
-        0.04,
-        0.159 +
-          (17 - distance) * 0.009 -
-          Math.abs(angle) * 0.04 -
-          0.015 * (c.style - 1) +
-          (p.finish - teams[1 - ball][0].q) * 0.004 +
-          edge * 0.003 -
-          0.018 * (+o.form[0] - 4),
+        0.025,
+        0.225 -
+          distance * 0.0075 -
+          Math.abs(angle) * 0.06 +
+          (p.finish - b[0].q) * 0.004 +
+          edge * 0.001,
       ),
     );
-    let goal = r() < xg;
+    const goal = r() < xg;
+    m.events.push({
+      distance,
+      angle,
+      m: min,
+      ball: i,
+      shooter: m.carrier,
+      name: p.name,
+      goal,
+      xg,
+    });
+    m.shots[i]++;
     if (goal) {
-      score[ball]++;
       p.goals++;
-    }
-    events.push({ distance, angle, m, ball, shooter, name: p.name, goal, xg });
-    ball = 1 - ball;
+      m.score[i]++;
+      log("GOL • " + p.name);
+    } else m.action = "Şut • " + p.name;
+    m.x = i ? 0 : 105;
+    m.y = goal ? 32 + r() * 4 : r() < 0.5 ? 27 : 41;
+    turn(goal ? 6 : 0);
+    m.restart = goal ? 52 : i ? 6 : 99;
+    return;
   }
+  if (
+    r() >
+      0.857 +
+        edge * 0.002 -
+        0.028 * o.press -
+        0.02 * c.tempo -
+        0.027 * c.style &&
+    x > 22
+  ) {
+    turn(def);
+    m.action = "Top kazanıldı • " + d.name;
+    return;
+  }
+  const forward = r() < 0.72 + 0.045 * c.attack;
+  const nx = Math.min(
+    99,
+    Math.max(
+      7,
+      x + (forward ? 1 : -1) * (5 + r() * 12 + c.style * 3 + c.tempo * 2),
+    ),
+  );
+  m.x = i ? 105 - nx : nx;
+  m.y = Math.max(6, Math.min(62, m.y * 0.68 + 34 * 0.32 + (r() - 0.5) * 29));
+  m.carrier =
+    nx > 74
+      ? pick(a, 11 - Number(c.form[2]), 10)
+      : nx > 40
+        ? pick(a, 1 + Number(c.form[0]), 10 - Number(c.form[2]))
+        : pick(a, 1, +c.form[0]);
+  m.action = (forward ? "Pas" : "Geri pas") + " • " + a[m.carrier].name;
+}
+function match(a, b, r = Math.random, live = null, cup = false) {
+  const m = live || kickoff(a, b);
+  while (m.tick < 540) advance(m, r);
+  const { sides, teams, score, events } = m;
   sides.forEach((c, i) => {
     let x = score[i],
       y = score[1 - i];
+    if (cup) {
+      for (let p of m.used[i]) p.fit = Math.max(50, p.fit - 6);
+      return;
+    }
     c.gf += x;
     c.ga += y;
     c[x > y ? "w" : x < y ? "b" : "d"]++;
@@ -189,6 +336,12 @@ function match(a, b, r = Math.random) {
     c.cost = c.squad.reduce((s, p) => s + p.wage, 0);
     c.cash += c.income - c.cost;
     for (let p of c.squad) {
+      if (p.hurt) p.hurt--;
+      if (p.ban) p.ban--;
+      if (p.academy && r() < 0.07) {
+        p.pass = Math.min(99, p.pass + 1);
+        p.q = Math.min(95, p.q + 1);
+      }
       p.fit = Math.max(
         50,
         Math.min(
@@ -196,7 +349,8 @@ function match(a, b, r = Math.random) {
           p.fit +
             22 -
             6 * c.train -
-            (teams[i].includes(p) ? 11 + (c.tempo - 1) * 3 + c.press * 6 : 0),
+            ((m.minutes.get(p) || 0) / 90) *
+              (11 + (c.tempo - 1) * 3 + c.press * 6),
         ),
       );
       if (r() < c.train * 0.055) {
@@ -210,10 +364,11 @@ function match(a, b, r = Math.random) {
       }
     }
   });
-  return { score, events };
+  return { score, events, log: m.log, shots: m.shots };
 }
-function next(g) {
+function next(g, live = null) {
   if (g.week === Math.max(...g.schedule.map((w) => w.length))) {
+    seedCups(g);
     let standings = leagues.map((_, l) => table(g, l));
     let c = g.clubs[g.id],
       place = standings[c.l].indexOf(c) + 1;
@@ -241,7 +396,13 @@ function next(g) {
       }
     for (let c of g.clubs)
       for (let p of c.squad) {
+        p.age++;
         p.fit = 100;
+        if (p.age >= 33) {
+          for (const stat of ["q", "pass", "finish", "defend"])
+            p[stat] = Math.max(45, p[stat] - 2);
+        }
+        if (p.age > 21) p.academy = false;
         if (!--p.years) {
           p.years = 2;
           p.wage = Math.round((p.q - 40) ** 2 / 24);
@@ -263,7 +424,12 @@ function next(g) {
   for (let weeks of g.schedule)
     for (let pair of weeks[g.week] || []) {
       let [a, b] = pair.map((i) => g.clubs[i]),
-        result = match(a, b);
+        result = match(
+          a,
+          b,
+          Math.random,
+          live && live.sides[0] === a ? live : null,
+        );
       pair.push(...result.score);
       if (a.i === g.id || b.i === g.id) {
         report = { forms: [a.form, b.form], a: a.i, b: b.i, ...result };
@@ -280,20 +446,24 @@ function next(g) {
         );
       }
     }
+  cupRound(g);
+  marketWeek(g);
   g.week++;
   return report;
 }
 function price(p) {
   return Math.round(p.wage * 40 * p.years);
 }
-function deal(g, from, index, type) {
+function deal(g, from, index, type, bid = null) {
   let source = g.clubs[from],
     p = source.squad[index],
     me = g.clubs[g.id],
     loan = type === "loan",
     renew = type === "renew";
   if (!p) return false;
-  let fee = renew ? p.wage * 6 : Math.round(price(p) * (loan ? 0.16 : 1));
+  bid = bid || terms(p, type);
+  if (counter(p, type, bid)) return false;
+  let fee = bid.fee;
   if (
     !p ||
     p.owner != null ||
@@ -304,19 +474,21 @@ function deal(g, from, index, type) {
     return false;
   if (!renew) {
     if (
-      source.squad.length <= 16 ||
+      source.squad.filter((x) => !x.academy).length <= 16 ||
       source.squad.filter((x) => x.pos === p.pos && x.owner == null).length <=
         [2, 5, 5, 3][roles.indexOf(p.pos)]
     )
       return false;
     source.cash += fee;
     source.squad.splice(index, 1);
+    delete p.academy;
+    delete p.pick;
     me.squad.push(p);
     if (loan) p.owner = from;
   }
   if (!loan) {
-    p.years = renew ? p.years + 1 : 3;
-    p.wage = Math.ceil(p.wage * 1.1);
+    p.years = bid.years;
+    p.wage = bid.wage;
   }
   me.cash -= fee;
   g.news.unshift(
@@ -338,7 +510,7 @@ function offer(g, p) {
   const c = g.clubs[g.id];
   if (
     p.owner != null ||
-    c.squad.length <= 16 ||
+    c.squad.filter((x) => !x.academy).length <= 16 ||
     c.squad.filter((x) => x.pos === p.pos && x.owner == null).length <=
       [2, 5, 5, 3][roles.indexOf(p.pos)]
   )
@@ -362,8 +534,131 @@ function sell(g, j) {
   c.cash += fee;
   buyer.cash -= fee;
   c.squad.splice(j, 1);
+  delete p.academy;
   delete p.pick;
   buyer.squad.push(p);
   g.news.unshift(p.name + " → " + buyer.n + " • " + fee + " bin €");
   return true;
+}
+const cupNames = [
+  "Avrupa Şampiyonlar Kupası",
+  "Avrupa Kupası",
+  "Konferans Kupası",
+];
+function seedCups(g) {
+  const order = Array.from({ length: 6 }, (_, l) =>
+    g.year === 2026
+      ? g.clubs
+          .filter((c) => c.l === l)
+          .sort((a, b) => data[a.i][4] - data[b.i][4])
+      : table(g, l),
+  );
+  const ids = [];
+  for (let k = 0; k < 8; k++) for (let t of order) ids.push(t[k].i);
+  g.cups = cupNames.map((name, i) => ({
+    name,
+    ids: ids.slice(i * 16, i * 16 + 16),
+    rounds: [],
+  }));
+}
+function cupRound(g) {
+  if (![7, 16, 25, 33].includes(g.week)) return;
+  for (let cup of g.cups) {
+    let winners = [],
+      results = [];
+    for (let i = 0; i < cup.ids.length / 2; i++) {
+      let a = g.clubs[cup.ids[i]],
+        b = g.clubs[cup.ids[cup.ids.length - 1 - i]];
+      const { score } = match(a, b, Math.random, null, true);
+      let winner =
+        score[0] === score[1]
+          ? Math.random() < 0.5
+            ? a
+            : b
+          : score[0] > score[1]
+            ? a
+            : b;
+      winners.push(winner.i);
+      winner.cash += 500 * (cup.rounds.length + 1);
+      let line =
+        a.n +
+        " " +
+        score.join("–") +
+        " " +
+        b.n +
+        (score[0] === score[1] ? " • Pen. " + winner.n : "");
+      results.push(line);
+      if ([a.i, b.i].includes(g.id)) g.news.unshift(cup.name + " • " + line);
+    }
+    cup.ids = winners;
+    cup.rounds.push(results);
+    if (winners.length === 1)
+      g.news.unshift(cup.name + " şampiyonu • " + g.clubs[winners[0]].n);
+  }
+}
+function terms(p, type) {
+  return {
+    fee:
+      type === "renew"
+        ? p.wage * 6
+        : Math.round(price(p) * (type === "loan" ? 0.16 : 1)),
+    wage: type === "loan" ? p.wage : Math.ceil(p.wage * 1.1),
+    years: type === "renew" ? Math.min(5, p.years + 1) : type === "buy" ? 3 : 1,
+  };
+}
+function counter(p, type, bid) {
+  const d = terms(p, type);
+  if (
+    ![bid.fee, bid.wage, bid.years].every(Number.isSafeInteger) ||
+    bid.years < 1 ||
+    bid.years > 5
+  )
+    return "Tam sayı girin.";
+  const fee = Math.ceil(
+    d.fee * (p.years === 1 ? 0.85 : p.q >= 80 ? 0.98 : 0.92),
+  );
+  if (bid.fee < fee) return "Karşı teklif • " + fee + " bin €";
+  if (type === "renew" && bid.years <= p.years)
+    return "Daha uzun süreli sözleşme isteniyor.";
+  const wage =
+    d.wage + Math.max(0, bid.years - d.years) * Math.ceil(p.wage * 0.05);
+  if (bid.wage < wage)
+    return "Oyuncunun alt sınırı haftalık " + wage + " bin €";
+  return "";
+}
+
+// AI clubs target a weak position and leave room for the next payroll.
+function marketWeek(g) {
+  if (![0, 1, 2, 3, 18, 19, 20].includes(g.week)) return;
+  for (let l = 0; l < 7; l++) {
+    const clubs = g.clubs.filter((t) => t.l === l && t.i !== g.id);
+    const buyer = clubs[(g.week + g.year) % clubs.length];
+    if (buyer.squad.length >= 32) continue;
+    const weak = eleven(buyer)
+      .slice(1)
+      .sort((a, b) => a.q - b.q)[0];
+    const candidates = [];
+    for (let seller of clubs) {
+      if (seller === buyer || seller.squad.length <= 18) continue;
+      const list = seller.squad.filter(
+        (p) => p.pos === weak.pos && p.owner == null,
+      );
+      if (list.length <= (weak.pos === "FW" ? 3 : 5)) continue;
+      for (let p of list)
+        if (p.q > weak.q + 1 && !p.hurt && price(p) < buyer.cash * 0.25)
+          candidates.push({ seller, p });
+    }
+    if (!candidates.length) continue;
+    const { seller, p } = candidates.sort((a, b) => b.p.q - a.p.q)[0];
+    const fee = price(p);
+    seller.squad.splice(seller.squad.indexOf(p), 1);
+    seller.cash += fee;
+    buyer.cash -= fee;
+    buyer.squad.push(p);
+    p.years = 3;
+    if (l === g.clubs[g.id].l)
+      g.news.unshift(
+        p.name + " • " + seller.n + " → " + buyer.n + " • " + fee + " bin €",
+      );
+  }
 }

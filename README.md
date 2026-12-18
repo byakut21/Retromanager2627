@@ -9,9 +9,17 @@ JDK 17, Android SDK 35 ve Gradle 8.9 ile `gradle assembleDebug`. APK çıktısı
 - `node test.js` ile kadro, çift devreli lig, bütçe, satış, kiralama, sözleşme ve üç sezon kontrol edilir.
 - Arayüz testi için Playwright ve Chromium kurulu ortamda `python -m http.server 8192 -b 127.0.0.1 -d app/src/main/assets` ve başka bir terminalde `node smoke.cjs` çalıştırın. Chromium yolu CHROME değişkeniyle ayarlanabilir.
 
-## Kapsam
+## Kariyer ve maç
 
-Yedi lig birlikte oynanır. 18 takımlı ligler 34 maçtan sonra 38. haftayı bekler. Türkiye’de sezon sonunda üç takım doğrudan lig değiştirir. Diğer ülkelerin alt ligleri, play-off, kupa, millî takım ve Avrupa turnuvası yoktur. Oyuncular emekli olmaz. Biten sözleşmeler otomatik yenilenir. Transfer ücretleri formülle hesaplanır. Serbest pazarlık yoktur. Şutların 2D tekrarı izlenebilir. Tam maç animasyonu ve maç içi müdahale yoktur.
+Merkezde canlı maç veya hızlı sonuç seçilir. Canlı maçta 90 dakika boyunca her 10 saniyelik oyun süresi için bir karar hesaplanır. Durdur düğmesiyle pres, risk ve diziliş değiştirilebilir. En fazla beş oyuncu değişikliği yapılır. Devre arasında ve sakatlıklarda oyun durur. Kırmızı kart sonraki lig maçına ceza getirir. Maç bitmeden uygulama kapanırsa son kayıt maç öncesidir.
+
+Pazar ekranında isim, mevki ve bütçeye göre arama yapılır. Bonservis veya imza ücreti, haftalık ücret ve sözleşme süresi teklif edilir. Kiralamalar sezon sonuna kadardır. Bilgisayar kulüpleri yaz ve kış haftalarında alışveriş yapar. Biten sözleşmeler otomatik uzar.
+
+Altyapı ekranı mevcut kadrodaki 21 yaş ve altındaki oyunculara ek gelişim çalışması verir. Yaşlar simülasyondur. 33 yaşından itibaren özellikler düşer. Emeklilik ve yeni oyuncu üretimi yoktur.
+
+18 takımlı ligler 34 maçtan sonra 38. haftayı bekler. Türkiye’de üç takım doğrudan lig değiştirir. Avrupa ekranında altı üst ligden toplam 48 takım üç ayrı 16 takımlı eleme turnuvasına katılır. Bunlar özgün oyun formatlarıdır. Maçları otomatik oynanır. Resmî UEFA takvimi, diğer ülkelerin alt ligleri, play-off, ulusal kupalar ve millî takımlar kapsam dışındadır.
+
+`node longevity.cjs` sabit başlangıç değeriyle on sezon çalıştırır.
 
 ## Veri ve lisans
 
