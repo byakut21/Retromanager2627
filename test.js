@@ -16,6 +16,12 @@ for(const weeks of g.schedule){
  assert.equal(new Set(weeks.flat().map(p=>p.join('-'))).size,n*(n-1))
  for(const w of weeks)assert.equal(new Set(w.flat()).size,n)
 }
+let buyerGame=start(0,"Purchase"),seller=buyerGame.clubs[1]
+let candidate=seller.squad.find(p=>seller.squad.filter(x=>x.pos===p.pos).length>5)
+let balance=buyerGame.clubs[0].cash,fee=price(candidate)
+assert(deal(buyerGame,1,seller.squad.indexOf(candidate),'buy'))
+assert(buyerGame.clubs[0].squad.includes(candidate))
+assert.equal(buyerGame.clubs[0].cash,balance-fee)
 let extra=start(0,"Bid"),idx=extra.clubs[0].squad.findIndex(p=>offer(extra,p));assert(idx>=0);assert(sell(extra,idx));assert.equal(extra.clubs.flatMap(c=>c.squad).length,3771)
 let a=g.clubs[1],player=a.squad.find(p=>a.squad.filter(x=>x.pos===p.pos).length>5)
 assert(deal(g,1,a.squad.indexOf(player),'loan'))
@@ -25,7 +31,9 @@ for(let year=0;year<3;year++){
  for(let j=0;j<38;j++)next(g)
  for(let t of g.clubs)assert.equal(t.w+t.d+t.b,2*(table(g,t.l).length-1))
  assert.equal(g.clubs.reduce((s,t)=>s+t.gf-t.ga,0),0)
+ let promoted=table(g,6).slice(0,3)
  next(g)
+ assert(promoted.every(c=>c.l===5))
  assert(a.squad.includes(player))
  assert.equal(g.clubs.flatMap(c=>c.squad).length,3771)
 }

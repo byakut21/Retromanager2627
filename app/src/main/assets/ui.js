@@ -23,7 +23,7 @@ const select = (arr, i, action, id = "") =>
   '<select id="' +
   id +
   '" onchange="' +
-  action +
+  action.replace(/"/g, "&quot;") +
   '">' +
   arr
     .map(
@@ -42,7 +42,7 @@ const button = (label, action, style = "") =>
   '<button class="' +
   style +
   '" onclick="' +
-  action +
+  action.replace(/"/g, "&quot;") +
   '">' +
   label +
   "</button>";
@@ -310,16 +310,16 @@ function market() {
       (target === c.i ? "" : players(g.clubs[target])),
   );
 }
-const forms = ["433", "442", "352", "541", "451"];
+const formationOptions = ["433", "442", "352", "541", "451"];
 function tactics() {
   return (
     "<div class=grid>" +
     panel(
       "<h3>Oyun planı</h3>Diziliş" +
         select(
-          forms.map((f) => f.split("").join("–")),
-          forms.indexOf(c.form),
-          "c.form=forms[this.value];draw()",
+          formationOptions.map((f) => f.split("").join("–")),
+          formationOptions.indexOf(c.form),
+          "c.form=formationOptions[this.value];draw()",
         ) +
         "Pres" +
         select(

@@ -31,10 +31,27 @@ const { chromium } = require("playwright"),
           tab,
         );
       }
+      await click("Taktik");
+      await p.locator("select").first().selectOption("2");
+      assert.equal(await p.evaluate(() => c.form), "352");
+      await click("Maliye");
+      const balance = await p.evaluate(() => c.cash);
+      await click("Tanıtım • 1.000 bin €");
+      assert.equal(await p.evaluate(() => c.cash), balance - 1000);
+      await click("Merkez");
       await click("Maçı oyna →");
       await p.waitForTimeout(170);
       assert(await p.locator("#play").innerText());
       await p.reload();
+      await click("Arsenal • 2026 / 1. hafta");
+      assert.equal(await p.evaluate(() => c.form), "352");
+      await click("Menü");
+      await p.fill("#name", "İkinci");
+      await p.locator("select").first().selectOption("6");
+      await p.locator("select").last().selectOption("1");
+      await click("Göreve başla →");
+      assert.equal(await p.evaluate(() => c.l), 6);
+      await click("Menü");
       await click("Arsenal • 2026 / 1. hafta");
       assert.deepEqual(errors, []);
       console.log(width, "OK");
