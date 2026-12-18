@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),fs=require('fs')
+eval(['data','engine'].map(n=>fs.readFileSync('app/src/main/assets/'+n+'.js','utf8')).join('\n')+`
+let g=start(0,'Test')
+assert.equal(g.clubs.length,134)
+for(const c of g.clubs){
+ assert.equal(new Set(eleven(c)).size,11)
+ assert(roles.every(r=>c.squad.some(p=>p.pos===r)))
+}
+for(const weeks of g.schedule){
+ let n=weeks[0].length*2
+ assert.equal(new Set(weeks.flat().map(p=>p.join('-'))).size,n*(n-1))
+ for(const w of weeks)assert.equal(new Set(w.flat()).size,n)
+}
+let a=g.clubs[1],player=a.squad.find(p=>a.squad.filter(x=>x.pos===p.pos).length>5)
+assert(deal(g,1,a.squad.indexOf(player),'loan'))
+assert(deal(g,0,0,'renew'))
+let old=g.clubs[0].cash;g.clubs[0].cash=0;assert(!deal(g,1,0,'buy'));g.clubs[0].cash=old
+for(let year=0;year<3;year++){
+ for(let j=0;j<38;j++)next(g)
+ for(let t of g.clubs)assert.equal(t.w+t.d+t.b,2*(table(g,t.l).length-1))
+ assert.equal(g.clubs.reduce((s,t)=>s+t.gf-t.ga,0),0)
+ next(g)
+ assert(a.squad.includes(player))
+ assert.equal(g.clubs.flatMap(c=>c.squad).length,3771)
+}
+assert.equal(JSON.parse(JSON.stringify(g)).year,2029)
+console.log('OK 134 clubs, 3771 players, schedule, loans, renewal, budget, 3 seasons')
+`)

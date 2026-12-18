@@ -1,18 +1,25 @@
 package com.retromanager.game;
-import android.app.Activity;import android.os.Bundle;import android.graphics.*;import android.view.*;import android.widget.*;import java.util.*;
-public class MainActivity extends Activity{
-String[][] clubs={{"Galatasaray","Fenerbahce","Besiktas","Trabzonspor"},{"Sakaryaspor","Boluspor","Bandirmaspor","Erzurumspor"},{"Arsenal","Liverpool","Manchester City","Chelsea"},{"Real Madrid","Barcelona","Atletico Madrid","Villarreal"},{"Inter","Milan","Juventus","Napoli"},{"Bayern","Dortmund","Leipzig","Leverkusen"},{"PSG","Marseille","Monaco","Lille"}};
-String[] leagues={"Super Lig","1. Lig","Premier League","La Liga","Serie A","Bundesliga","Ligue 1"};
-int league,team,round,pts,minute,a,b,formation; boolean playing; Random rng=new Random(); LinearLayout root; TextView status; Pitch pitch; android.os.Handler h=new android.os.Handler(); int[] table=new int[4];
-public void onCreate(Bundle s){super.onCreate(s);home();}
-void base(){root=new LinearLayout(this);root.setOrientation(1);root.setPadding(20,12,20,12);root.setBackgroundColor(0xff172735);ScrollView sc=new ScrollView(this);sc.setFillViewport(true);sc.addView(root);setContentView(sc);}
-void label(String s){TextView t=new TextView(this);t.setText(s);t.setTextSize(20);t.setTextColor(-1);root.addView(t);}
-void button(String s,Runnable r){Button b=new Button(this);b.setText(s);root.addView(b);b.setOnClickListener(v->r.run());}
-void home(){playing=false;base();label("RETRO MANAGER | 26/27 ALPHA");button("Yeni kariyer",()->menu());button("Kariyer yukle",()->{android.content.SharedPreferences p=getPreferences(0);league=p.getInt("l",0);team=p.getInt("t",0);round=p.getInt("r",0);formation=p.getInt("f",0);for(int i=0;i<4;i++)table[i]=p.getInt("p"+i,0);hub();});button("Cikis",()->finish());} void menu(){playing=false;base();label("RETRO MANAGER 26/27 | Prototype - sample teams");Spinner l=new Spinner(this);l.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,leagues));root.addView(l);Spinner c=new Spinner(this);root.addView(c);l.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> p){} public void onItemSelected(AdapterView<?> p,View v,int n,long id){league=n;c.setAdapter(new ArrayAdapter<String>(MainActivity.this,android.R.layout.simple_spinner_dropdown_item,clubs[n]));}});button("Yeni kariyer",()->{team=c.getSelectedItemPosition();if(team<0)return;round=pts=0;table=new int[4];hub();});button("Kaydi yukle",()->{android.content.SharedPreferences p=getPreferences(0);league=p.getInt("l",0);team=p.getInt("t",0);round=p.getInt("r",0);formation=p.getInt("f",0);for(int i=0;i<4;i++)table[i]=p.getInt("p"+i,0);hub();});}
-void save(){android.content.SharedPreferences.Editor e=getPreferences(0).edit().putInt("l",league).putInt("t",team).putInt("r",round).putInt("f",formation);for(int i=0;i<4;i++)e.putInt("p"+i,table[i]);e.apply();}
-void hub(){playing=false;base();label(clubs[league][team]+" | Hafta "+(round+1));for(int i=0;i<4;i++)label(clubs[league][i]+" : "+table[i]+" puan");button("Taktik: "+new String[]{"4-4-2","4-3-3","3-5-2"}[formation],()->{formation=(formation+1)%3;hub();});button("Kadro ve transfer",()->squad());button("Maca basla",()->match());button("Kaydet ve ana menu",()->{save();menu();});}
-int rival(){return (team+1+round%3)%4;}
-int cash=20000000; ArrayList<String> signed=new ArrayList<>(); void squad(){base();label("Kadro | "+clubs[league][team]);label("Ornek oyuncular - gercek sezon verisi degil");for(int i=1;i<=18;i++)label(i+" | Oyuncu "+i+" | "+(i==1?"KL":i<=5?"DF":i<=10?"OS":"FV")+" | "+(10+i%8));for(String n:signed)label(n);button("Transfer merkezi",()->market());button("Geri",()->hub());} void market(){base();label("Transfer merkezi | Butce: "+cash+" EUR");for(int i=0;i<8;i++){final String n="Deneme transfer "+(i+1);final int price=1000000*(i+1);button(n+" | "+price+" EUR",()->{if(cash>=price&&!signed.contains(n)){cash-=price;signed.add(n);market();}else Toast.makeText(this,"Transfer yapilamadi",0).show();});}button("Geri",()->squad());} void match(){base();minute=a=b=0;playing=true;status=new TextView(this);status.setTextColor(-1);status.setTextSize(20);root.addView(status);pitch=new Pitch();root.addView(pitch,new LinearLayout.LayoutParams(-1, (int)(220*getResources().getDisplayMetrics().density)));button("Taktik degistir",()->formation=(formation+1)%3);tick();}
-void tick(){if(!playing)return;minute++;if(rng.nextDouble()<(.018+formation*.003))a++;if(rng.nextDouble()<.019)b++;status.setText(clubs[league][team]+" "+a+" - "+b+" "+clubs[league][rival()]+" | "+minute+"'");pitch.invalidate();if(minute>=90){playing=false;int opp=rival();table[team]+=a>b?3:a==b?1:0;table[opp]+=b>a?3:a==b?1:0;int x=-1,y=-1;for(int i=0;i<4;i++)if(i!=team&&i!=opp){if(x<0)x=i;else y=i;}int z=rng.nextInt(3);table[x]+=z==0?3:z==1?1:0;table[y]+=z==2?3:z==1?1:0;round++;save();button("Mac sonu / Puan durumu",()->hub());}else h.postDelayed(()->tick(),220);}
-class Pitch extends View{Paint p=new Paint(3);Pitch(){super(MainActivity.this);}void color(int c){p.setColor(c);p.setStyle(Paint.Style.FILL);}protected void onDraw(Canvas c){float w=getWidth(),h=getHeight();color(0xff28643c);c.drawRect(0,0,w,h,p);p.setColor(-1);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2);c.drawRect(12,12,w-12,h-12,p);c.drawLine(w/2,12,w/2,h-12,p);c.drawCircle(w/2,h/2,h*.17f,p);c.drawRect(12,h*.25f,w*.16f,h*.75f,p);c.drawRect(w*.84f,h*.25f,w-12,h*.75f,p);for(int side=0;side<2;side++){for(int i=0;i<11;i++){int defenders=formation==2?3:4;int mids=formation==1?3:formation==2?5:4;int line=i==0?0:i<=defenders?1:i<=defenders+mids?2:3;int n=line==0?1:line==1?defenders:line==2?mids:10-defenders-mids;int k=line==0?0:line==1?i-1:line==2?i-1-defenders:i-1-defenders-mids;float x=w*(.06f+line*.13f)+(float)Math.sin(minute*.18+i)*w*.035f;float y=h*(k+1)/(n+1)+(float)Math.cos(minute*.2+i)*h*.025f;if(side==1)x=w-x;color(side==0?0xffcc3344:0xff3388ee);c.drawCircle(x,y,Math.min(w,h)*.034f,p);color(-1);p.setTextSize(h*.035f);p.setTextAlign(Paint.Align.CENTER);c.drawText(""+(i+1),x,y+h*.012f,p);}}color(-1);c.drawCircle(w*(.5f+.38f*(float)Math.sin(minute*.19)),h*(.5f+.3f*(float)Math.cos(minute*.23)),h*.012f,p);}}
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+
+public class MainActivity extends Activity {
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        WebView screen = new WebView(this);
+        screen.setFitsSystemWindows(true);
+        screen.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return true;
+            }
+        });
+        screen.getSettings().setJavaScriptEnabled(true);
+        screen.getSettings().setDomStorageEnabled(true);
+        screen.getSettings().setAllowFileAccess(false);
+        screen.getSettings().setAllowContentAccess(false);
+        setContentView(screen);
+        screen.loadUrl("file:///android_asset/index.html");
+    }
 }
