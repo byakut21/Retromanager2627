@@ -1,6 +1,149 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Retro Manager</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1040px;background:#091824;color:#e4edf4;font:15px/1.5 system-ui;padding:14px}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header{font-weight:900;letter-spacing:2px;padding:10px 0 18px}strong,b,.on{color:#69efb7}small,label{color:#9fbace}section{border:1px solid #2b4659;background:#102536;padding:14px;margin:12px 0;border-radius:10px}h1,h2,h3{margin:6px 0}h1{font-size:clamp(32px,7vw,64px);line-height:1.05;letter-spacing:-2px}button,input,select{font:inherit;font-weight:600;background:#203d52;color:white;border:none;border-radius:6px;max-width:100%;padding:10px;min-height:44px}button{cursor:pointer}input,select{width:100%;margin:6px 0 14px}.go{width:100%;background:#69efb7;color:#072b27}button:active{background:#317895}nav{flex-wrap:wrap;justify-content:flex-start;gap:4px}nav button{font-size:13px;padding:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:10px}table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;text-align:right;border-bottom:1px solid #294457}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#162e40}.hero{padding:34px 18px;background:linear-gradient(110deg,#10364a 35%,#106456);border-bottom:4px solid #69efb7}canvas{width:100%;display:block;margin:12px 0}p{overflow-wrap:anywhere}summary{padding:12px 0;cursor:pointer}details{border-bottom:1px solid #325061}#msg{color:#ffc778}
-</style>
-<header>RM <strong>26 / 27</strong><small>FUTBOL MENAJERİ</small></header><main></main>
-<script src=data.js></script><script src=engine.js></script><script src=ui.js></script></html>
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Retro Manager</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1040px;
+      background: #091824;
+      color: #e4edf4;
+      font: 15px/1.5 system-ui;
+      padding: 14px;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    header {
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 10px 0 18px;
+    }
+    strong,
+    b,
+    .on {
+      color: #69efb7;
+    }
+    small,
+    label {
+      color: #9fbace;
+    }
+    section {
+      border: 1px solid #2b4659;
+      background: #102536;
+      padding: 14px;
+      margin: 12px 0;
+      border-radius: 10px;
+    }
+    h1,
+    h2,
+    h3 {
+      margin: 6px 0;
+    }
+    h1 {
+      font-size: clamp(32px, 7vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      font-weight: 600;
+      background: #203d52;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      max-width: 100%;
+      padding: 10px;
+      min-height: 44px;
+    }
+    button {
+      cursor: pointer;
+    }
+    input,
+    select {
+      width: 100%;
+      margin: 6px 0 14px;
+    }
+    .go {
+      width: 100%;
+      background: #69efb7;
+      color: #072b27;
+    }
+    button:active {
+      background: #317895;
+    }
+    nav {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 4px;
+    }
+    nav button {
+      font-size: 13px;
+      padding: 7px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: 10px;
+    }
+    table {
+      width: 100%;
+      font-size: 13px;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 8px 3px;
+      text-align: right;
+      border-bottom: 1px solid #294457;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr:nth-child(even) {
+      background: #162e40;
+    }
+    .hero {
+      padding: 34px 18px;
+      background: linear-gradient(110deg, #10364a 35%, #106456);
+      border-bottom: 4px solid #69efb7;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      margin: 12px 0;
+    }
+    p {
+      overflow-wrap: anywhere;
+    }
+    summary {
+      padding: 12px 0;
+      cursor: pointer;
+    }
+    details {
+      border-bottom: 1px solid #325061;
+    }
+    #msg {
+      color: #ffc778;
+    }
+  </style>
+  <header>RM <strong>26 / 27</strong><small>FUTBOL MENAJERİ</small></header>
+  <main></main>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</html>

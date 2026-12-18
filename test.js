@@ -1,5 +1,10 @@
-const assert=require('node:assert/strict'),fs=require('fs')
-eval(['data','engine'].map(n=>fs.readFileSync('app/src/main/assets/'+n+'.js','utf8')).join('\n')+`
+const assert = require("node:assert/strict"),
+  fs = require("fs");
+eval(
+  ["data", "engine"]
+    .map((n) => fs.readFileSync("app/src/main/assets/" + n + ".js", "utf8"))
+    .join("\n") +
+    `
 let g=start(0,'Test')
 assert.equal(g.clubs.length,134)
 for(const c of g.clubs){
@@ -25,4 +30,5 @@ for(let year=0;year<3;year++){
 }
 assert.equal(JSON.parse(JSON.stringify(g)).year,2029)
 console.log('OK 134 clubs, 3771 players, schedule, loans, renewal, budget, 3 seasons')
-`)
+`,
+);
