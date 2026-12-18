@@ -415,6 +415,7 @@ function finance() {
     row("Kasa", money(c.cash)) +
       row("Haftalık maaş", money(c.squad.reduce((s, p) => s + p.wage, 0))) +
       row("Maç başına yayın", money(c.broadcast)) +
+      row("Maç başına sponsor", money(c.sponsor)) +
       row("Son maç geliri", money(c.income || 0)) +
       row("Taraftar", c.fans) +
       button(

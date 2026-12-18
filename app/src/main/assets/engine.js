@@ -63,6 +63,13 @@ function start(id, name) {
     history: [],
     news: ["Yönetim ilk yarıda bitirmenizi bekliyor."],
   };
+  for (const c of clubs) {
+    const payroll = c.squad.reduce((sum, p) => sum + p.wage, 0);
+    c.sponsor = Math.max(
+      0,
+      Math.round(payroll * 1.1 - c.broadcast - c.fans * 0.0125),
+    );
+  }
   reset(g);
   return g;
 }
@@ -177,7 +184,8 @@ function match(a, b, r = Math.random) {
     c.gf += x;
     c.ga += y;
     c[x > y ? "w" : x < y ? "b" : "d"]++;
-    c.income = c.broadcast + (i ? 0 : Math.round(c.fans * 0.025)) + x * 30;
+    c.income =
+      c.broadcast + c.sponsor + (i ? 0 : Math.round(c.fans * 0.025)) + x * 30;
     c.cost = c.squad.reduce((s, p) => s + p.wage, 0);
     c.cash += c.income - c.cost;
     for (let p of c.squad) {
@@ -236,13 +244,17 @@ function next(g) {
         p.fit = 100;
         if (!--p.years) {
           p.years = 2;
-          p.wage = Math.ceil(p.wage * 1.1);
+          p.wage = Math.round((p.q - 40) ** 2 / 24);
           c.cash -= p.wage * 4;
         }
       }
     g.news.unshift(
       g.year + " şampiyonları • " + standings.map((t) => t[0].n).join(", "),
     );
+    for (const club of g.clubs)
+      club.sponsor += Math.round(
+        0.04 * (club.broadcast + club.sponsor + club.fans * 0.0125),
+      );
     g.year++;
     reset(g);
     return;
